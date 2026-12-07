@@ -1,0 +1,63 @@
+# Vivado generated directories
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.tmp/
+*.sdk/
+*.Xil/
+.Xil/
+
+# Vivado logs and temporary files
+*.jou
+*.log
+*.str
+*.backup
+*.bak
+*.tmp
+*.lock
+
+# Synthesis and implementation files
+*.dcp
+*.edf
+*.edn
+*.ngc
+*.ngd
+*.ncd
+*.rpt
+*.rpx
+*.pb
+*.wdb
+*.wcfg
+
+# Programming files
+*.bit
+*.bin
+*.mcs
+*.ltx
+*.xsa
+
+# IP generated files
+/ip/**/hdl/
+/ip/**/sim/
+/ip/**/synth/
+/ip/**/doc/
+/ip/**/example_design/
+/ip/**/simulation/
+/ip/**/ipstatic/
+/ip/**/*.veo
+/ip/**/*.vho
+/ip/**/*.xml
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*~
