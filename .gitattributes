@@ -1,0 +1,35 @@
+* text=auto
+
+# HDL
+*.v     text eol=lf
+*.sv    text eol=lf
+*.svh   text eol=lf
+*.vhd   text eol=lf
+*.vh   text eol=lf
+*.vhdl  text eol=lf
+
+# FPGA configuration
+*.xdc   text eol=lf
+*.tcl   text eol=lf
+
+# Software
+*.c     text eol=lf
+*.h     text eol=lf
+*.ld    text eol=lf
+*.py    text eol=lf
+*.sh    text eol=lf
+
+# Binary files
+*.png   binary
+*.jpg   binary
+*.wad   binary
+*.bit   binary
+*.elf   binary
+*.xsa   binary
+*.dcp   binary
+
+# Vivado project files
+*.xpr   text eol=lf
+*.xci   text eol=lf
+*.bd    text eol=lf
+*.ui    text eol=lf

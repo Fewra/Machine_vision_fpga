@@ -57,6 +57,8 @@ Desktop.ini
 .DS_Store
 
 # IDE and editor files
+.sigasi/
+project.sigasi
 .vscode/
 .idea/
 *.swp
