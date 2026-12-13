@@ -140,7 +140,7 @@ module mv_top (
 
     frame_buffer u_frame_buffer (
         .clka  (pclk),
-        .wea   ({wr_en}),
+        .wea   (wr_en),
         .addra (wr_addr),
         .dina  (wr_pixel),
         .clkb  (clk_pix),

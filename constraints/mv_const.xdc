@@ -99,11 +99,3 @@ set_false_path -from [get_ports rst_n]
 # This is a placement/routing exception, not a timing exception.
 # If the net is renamed, use the actual IBUF-to-BUFG net from the DRC.
 set_property CLOCK_DEDICATED_ROUTE FALSE [get_nets pclk_IBUF]
-
-# SCCB unexpandable clock relationships
-set_clock_groups -name sccb_async -asynchronous \
-    -group [get_clocks sccb_clk] \
-    -group [get_clocks {
-        clk_cam_o_clk_wiz_0
-        clk_sys_o_clk_wiz_0
-    }]

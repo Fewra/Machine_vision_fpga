@@ -18,6 +18,7 @@
 *.bak
 *.tmp
 *.lock
+dfx_runtime.txt
 
 # Synthesis and implementation files
 *.dcp
