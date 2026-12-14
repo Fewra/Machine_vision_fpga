@@ -181,20 +181,38 @@ module mv_top (
             show_mask_cam <= show_mask_sync[1];
     end
 
-    // Colour segmentation
+    // Computer vision processing.
     logic mask_pix;
+    logic crosshair_pix;
 
-    colour_seg colour_seg_instance (
-        .r_i        (wr_pixel[15:11]),
-        .g_i        (wr_pixel[10:6]),
-        .b_i        (wr_pixel[4:0]),
-        .bin_mask_o (mask_pix)
+    cv_wrapper #(
+        .H_ACTIVE (640),
+        .V_ACTIVE (480),
+        .AREA_T   (300),
+
+        .T_B      (5'd3),
+        .T_BG     (5'd2),
+        .T_BR     (5'd2)
+    ) u_cv_wrapper (
+        .clk_i           (pclk),
+        .rstn_i          (capture_rst_n),
+
+        .cam_start_i     (vsync),
+        .valid_i         (wr_en),
+        .addr_i          (wr_addr),
+        .pixel_i         (wr_pixel),
+
+        .mask_out        (mask_pix),
+        .pix_crosshair_o (crosshair_pix)
     );
 
     // Select pixel data for the frame buffer.
+    // The green crosshair has priority in both display modes.
     logic [15:0] fb_pixel;
 
-    assign fb_pixel = show_mask_cam ? {16{mask_pix}} : wr_pixel;
+    assign fb_pixel = crosshair_pix ? 16'h07E0 :
+                      show_mask_cam ? {16{mask_pix}} :
+                      wr_pixel;
 
     // Frame buffer: 307200 x 16, independent clocks, read latency = 1.
     logic [18:0] rd_addr;
