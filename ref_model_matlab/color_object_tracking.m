@@ -94,8 +94,8 @@
                 set(hCenter, 'XData', center(1), 'YData', center(2));
     
                 set(hTitle, 'String', sprintf( ...
-                    'Center: (%d,%d) | A: %d px', ...
-                    center(1), center(2), A));
+                    'Sx: %d | Sy: %d | Center: (%d,%d) | A: %d px', ...
+                    Sx, Sy, center(1), center(2), A));
             else
                 % Object not detected: remove overlays.
                 set(hBox, 'Visible', 'off');

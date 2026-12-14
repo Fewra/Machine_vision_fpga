@@ -1,14 +1,14 @@
 module vga_top #(
     // default res: 640x480 60Hz
-    parameter int H_SYNC        = 96,
-    parameter int H_BACK_PORCH  = 48,
-    parameter int H_ACTIVE      = 640,
-    parameter int H_FRONT_PORCH = 16,
+    parameter int unsigned H_SYNC        = 96,
+    parameter int unsigned H_BACK_PORCH  = 48,
+    parameter int unsigned H_ACTIVE      = 640,
+    parameter int unsigned H_FRONT_PORCH = 16,
 
-    parameter int V_SYNC        = 2,
-    parameter int V_BACK_PORCH  = 33,
-    parameter int V_ACTIVE      = 480,
-    parameter int V_FRONT_PORCH = 10,
+    parameter int unsigned V_SYNC        = 2,
+    parameter int unsigned V_BACK_PORCH  = 33,
+    parameter int unsigned V_ACTIVE      = 480,
+    parameter int unsigned V_FRONT_PORCH = 10,
 
     parameter bit H_SYNC_POL    = 1'b0,
     parameter bit V_SYNC_POL    = 1'b0
@@ -33,21 +33,21 @@ module vga_top #(
 
     output logic                         video_active_o
 );
-    localparam int H_TOTAL = H_SYNC + H_BACK_PORCH + H_ACTIVE + H_FRONT_PORCH;
-    localparam int V_TOTAL = V_SYNC + V_BACK_PORCH + V_ACTIVE + V_FRONT_PORCH;
+    localparam int unsigned H_TOTAL = H_SYNC + H_BACK_PORCH + H_ACTIVE + H_FRONT_PORCH;
+    localparam int unsigned V_TOTAL = V_SYNC + V_BACK_PORCH + V_ACTIVE + V_FRONT_PORCH;
     
-    localparam int H_SYNC_END        = H_SYNC;
-    localparam int H_BACK_PORCH_END  = H_SYNC + H_BACK_PORCH;
-    localparam int H_ACTIVE_END      = H_SYNC + H_BACK_PORCH + H_ACTIVE;
-    localparam int H_FRONT_PORCH_END = H_SYNC + H_BACK_PORCH + H_ACTIVE + H_FRONT_PORCH;
+    localparam int unsigned H_SYNC_END        = H_SYNC;
+    localparam int unsigned H_BACK_PORCH_END  = H_SYNC + H_BACK_PORCH;
+    localparam int unsigned H_ACTIVE_END      = H_SYNC + H_BACK_PORCH + H_ACTIVE;
+    localparam int unsigned H_FRONT_PORCH_END = H_SYNC + H_BACK_PORCH + H_ACTIVE + H_FRONT_PORCH;
 
-    localparam int V_SYNC_END        = V_SYNC;
-    localparam int V_BACK_PORCH_END  = V_SYNC + V_BACK_PORCH;
-    localparam int V_ACTIVE_END      = V_SYNC + V_BACK_PORCH + V_ACTIVE;
-    localparam int V_FRONT_PORCH_END = V_SYNC + V_BACK_PORCH + V_ACTIVE + V_FRONT_PORCH;
+    localparam int unsigned V_SYNC_END        = V_SYNC;
+    localparam int unsigned V_BACK_PORCH_END  = V_SYNC + V_BACK_PORCH;
+    localparam int unsigned V_ACTIVE_END      = V_SYNC + V_BACK_PORCH + V_ACTIVE;
+    localparam int unsigned V_FRONT_PORCH_END = V_SYNC + V_BACK_PORCH + V_ACTIVE + V_FRONT_PORCH;
 
-    localparam int H_CNT_WIDTH = $clog2(H_TOTAL);
-    localparam int V_CNT_WIDTH = $clog2(V_TOTAL);
+    localparam int unsigned H_CNT_WIDTH = $clog2(H_TOTAL);
+    localparam int unsigned V_CNT_WIDTH = $clog2(V_TOTAL);
     
     typedef enum logic [1:0] {
         SYNC_PULSE  = 2'b00,
