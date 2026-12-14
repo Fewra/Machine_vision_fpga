@@ -1,6 +1,9 @@
 module pix_coords #(
     parameter int unsigned H_ACTIVE = 640,
-    parameter int unsigned V_ACTIVE = 480
+    parameter int unsigned V_ACTIVE = 480,
+
+    localparam int unsigned X_COORD_WIDTH = $clog2(H_ACTIVE),
+    localparam int unsigned Y_COORD_WIDTH = $clog2(V_ACTIVE)
 )(
     input  logic                                 clk_i,
     input  logic                                 rstn_i,
@@ -9,8 +12,8 @@ module pix_coords #(
     input  logic                                 pixel_valid_i,
     input  logic [$clog2(H_ACTIVE*V_ACTIVE)-1:0] addr_i,
 
-    output logic [$clog2(H_ACTIVE)-1:0]          x_coord_o,
-    output logic [$clog2(V_ACTIVE)-1:0]          y_coord_o,
+    output logic [X_COORD_WIDTH-1:0]             x_coord_o,
+    output logic [Y_COORD_WIDTH-1:0]             y_coord_o,
     output logic                                 frame_end_o
 );
 
