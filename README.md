@@ -8,7 +8,18 @@ The main objective of the project is to capture images from the OV5640 camera, p
 
 ## Image Processing Algorithm
 
+The implemented algorithm performs real-time detection and tracking of a blue object based on color segmentation.
 
+The processing pipeline includes:
+
+- RGB565 color thresholding and binary mask generation.
+- Object area calculation and minimum area filtering.
+- Spatial moment accumulation and centroid calculation.
+- Object centroid visualization using a green crosshair.
+
+All image processing operations are performed directly on the FPGA. A push button allows switching between the original image and the binary mask, with the crosshair displayed in both modes.
+
+The centroid is calculated for each captured frame and visualized in the subsequent frame.
 
 ## Hardware Platform
 
@@ -30,8 +41,9 @@ The main objective of the project is to capture images from the OV5640 camera, p
 
 - **Design Software:** AMD Xilinx Vivado
 - **Vivado Version:** 2025.1
-- **Hardware Description Languages:** VHDL, Verilog, systemverilog
+- **Hardware Description Languages:** VHDL, Verilog, SystemVerilog
 - **Constraints Language:** Tcl (XDC)
+- **Algorithm Prototyping:** MATLAB
 
 ## Project Structure
 
@@ -41,6 +53,7 @@ The main objective of the project is to capture images from the OV5640 camera, p
 ├── docs/
 ├── hdl/
 ├── ip/
+├── ref_model_matlab/
 ├── vivado/
 └── README.md
 ```
@@ -49,8 +62,9 @@ The main objective of the project is to capture images from the OV5640 camera, p
 |---|---|
 | `constraints/` | FPGA pin assignments and timing constraints (.xdc files). |
 | `docs/` | Technical documentation, board schematics, and component datasheets. |
-| `hdl/` | Hardware description source files written in VHDL and Verilog. |
+| `hdl/` | Hardware description source files written in VHDL, Verilog and SystemVerilog. |
 | `ip/` | Vivado IP core configuration files (.xci). |
+| `ref_model_matlab/` | Matlab reference model |
 | `vivado/` | Vivado project files, synthesis and implementation results. |
 | `README.md` | General project information and documentation. |
 
